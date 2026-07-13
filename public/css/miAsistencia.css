@@ -1,0 +1,244 @@
+/* ==========================================================
+   MI ASISTENCIA - CSS Premium
+   Diseño moderno y minimalista para marcar asistencia
+========================================================== */
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.asistencia-container {
+    max-width: 500px;
+    margin: 40px auto;
+    background: #f5f5f5;
+    border-radius: 24px;
+    padding: 40px 35px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+/* ===== FECHA Y HORA ===== */
+.fecha-hora-box {
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.fecha-actual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.fecha-actual i {
+    color: #14bfd0;
+    font-size: 1.2rem;
+}
+
+.hora-actual {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #0b3558;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    letter-spacing: 2px;
+}
+
+/* ===== ESTADO DEL DÍA ===== */
+.estado-dia {
+    margin-bottom: 30px;
+}
+
+.estado-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.estado-badge.pendiente {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.estado-badge.trabajando {
+    background: #d4edda;
+    color: #155724;
+    animation: pulse 2s infinite;
+}
+
+.estado-badge.completado {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+/* ===== INFORMACIÓN DE MARCAS ===== */
+.marcas-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.marca-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    border-radius: 16px;
+    background: #f8f9fa;
+    min-width: 150px;
+}
+
+.marca-item.entrada .marca-icon {
+    background: linear-gradient(135deg, #28a745, #34ce57);
+}
+
+.marca-item.salida .marca-icon {
+    background: linear-gradient(135deg, #dc3545, #ff6b6b);
+}
+
+.marca-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.3rem;
+}
+
+.marca-detalle {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.marca-label {
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.marca-hora {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+}
+
+/* ===== BOTONES DE ACCIÓN ===== */
+.botones-asistencia {
+    margin-top: 20px;
+}
+
+.btn-marcar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px 50px;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #fff;
+    min-width: 280px;
+}
+
+.btn-marcar i {
+    font-size: 1.8rem;
+}
+
+/* Botón Entrada */
+.btn-entrada {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.35);
+}
+
+.btn-entrada:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(40, 167, 69, 0.45);
+}
+
+.btn-entrada:active {
+    transform: translateY(0);
+}
+
+/* Botón Salida */
+.btn-salida {
+    background: linear-gradient(135deg, #dc3545, #fd7e14);
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.35);
+}
+
+.btn-salida:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(220, 53, 69, 0.45);
+}
+
+.btn-salida:active {
+    transform: translateY(0);
+}
+
+/* ===== JORNADA COMPLETA ===== */
+.jornada-completa {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 30px;
+    border-radius: 16px;
+    color: #2e7d32;
+}
+
+.jornada-completa i {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.jornada-completa p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.jornada-completa small {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .asistencia-container {
+        margin: 20px 15px;
+        padding: 30px 20px;
+    }
+
+    .hora-actual {
+        font-size: 2.5rem;
+    }
+
+    .marcas-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .marca-item {
+        justify-content: center;
+    }
+
+    .btn-marcar {
+        width: 100%;
+        min-width: auto;
+        padding: 18px 30px;
+        font-size: 1.1rem;
+    }
+}

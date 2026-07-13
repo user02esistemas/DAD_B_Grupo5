@@ -1,0 +1,56 @@
+/* ==== FOOTER MODERNO AJUSTADO ==== */
+.footer {
+  position: relative;
+  background: #fafafa;
+  padding: 15px 0 15px 280px; /* 🔹 margen solo a la izquierda */
+  color: #555;
+  font-size: 0.95rem;
+  border-top: 1px solid #eaeaea;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.03);
+  margin-top: 40px;
+}
+
+/* Texto izquierdo */
+.footer-left {
+  color: #666;
+  font-weight: 500;
+}
+
+.footer-left strong {
+  color: #fe5611;
+  font-weight: 600;
+}
+
+/* Texto derecho (Versión) */
+.footer-right {
+  position: absolute;  /* 🔹 lo pegamos al borde derecho real */
+  right: 40px;         /* 🔹 distancia exacta desde el borde */
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-right i {
+  color: #fe5611;
+  font-size: 1rem;
+}
+
+/* ==== RESPONSIVO ==== */
+@media (max-width: 768px) {
+  .footer {
+    padding: 20px;
+    text-align: center;
+  }
+
+  .footer-right {
+    position: static;
+    transform: none;
+    justify-content: center;
+    margin-top: 8px;
+  }
+}

@@ -1,0 +1,119 @@
+/* ==========================================================
+   ACERCA DEL SISTEMA — ESTILO PREMIUM MODERNO
+   ========================================================== */
+
+/* CONTENEDOR PRINCIPAL */
+.card-info {
+    background: var(--color-bg-2);
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow:
+        0 6px 12px rgba(0,0,0,0.06),
+        0 2px 4px rgba(0,0,0,0.04);
+    backdrop-filter: blur(10px);
+    transition: 0.35s ease-in-out;
+    animation: fadeIn 0.4s ease;
+}
+
+.card-info:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 12px 24px rgba(0,0,0,0.12),
+        0 4px 8px rgba(0,0,0,0.07);
+}
+
+/* TÍTULO PRINCIPAL */
+.card-info h3 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ICONO DEL TÍTULO */
+.card-info h3 i {
+    font-size: 1.8rem;
+    color: var(--accent);
+}
+
+/* TEXTO INTERNO */
+.card-info p {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    color: var(--text-muted);
+}
+
+.card-info strong {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* LÍNEAS DIVISORAS */
+.card-info .divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 18px 0;
+}
+
+/* CABECERA DE PÁGINA */
+.reporte-header {
+    background: var(--color-bg-2);
+    padding: 18px 28px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 25px;
+    box-shadow:
+        0 4px 10px rgba(0,0,0,0.05),
+        0 2px 3px rgba(0,0,0,0.03);
+    animation: fadeIn 0.4s ease;
+}
+
+.reporte-header h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* INFO EN BLOQUES ESTILIZADOS */
+.info-block {
+    background: var(--color-bg-3);
+    padding: 14px 20px;
+    border-radius: 14px;
+    margin-top: 10px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+}
+
+/* ANIMACIÓN SUAVE */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0px); }
+}
+
+/* ======================
+   MODO OSCURO — GLASS
+   ====================== */
+body.tema-oscuro .card-info,
+body.tema-oscuro .reporte-header,
+body.tema-oscuro .info-block {
+    background: rgba(25, 32, 45, 0.45) !important;
+    border: 1px solid rgba(255,255,255,0.07) !important;
+    backdrop-filter: blur(15px) !important;
+    box-shadow:
+        0 0 12px rgba(0,0,0,0.35),
+        0 0 20px rgba(0,0,0,0.25);
+}
+
+/* CAMBIOS DE TEXTO EN OSCURO */
+body.tema-oscuro .card-info p {
+    color: #c9d1d9 !important;
+}
+
+body.tema-oscuro .divider {
+    background: rgba(255,255,255,0.1) !important;
+}
+

@@ -1,0 +1,433 @@
+/* ==========================================================
+   ASISTENCIA.CSS - Estilo igual a CLIENTES
+   Profesional – limpio – colores consistentes
+========================================================== */
+/* BARRA DE FILTRO (FECHA + ESTADO + BOTÓN) */
+.filtro-fechas {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    margin: 15px 0 20px;
+    background: #f5f7fb;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+    font-family: "Poppins", sans-serif;
+}
+
+/* LABELS */
+.filtro-fechas label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1f2933;
+    margin-bottom: 3px;
+}
+
+/* CONTROLES (FECHA Y ESTADO) */
+.filtro-fechas input[type="date"],
+.filtro-fechas select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    padding: 8px 40px 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #d0d7e2;
+    background: #ffffff;
+    font-size: 0.85rem;
+    color: #111827;
+    box-shadow: 0 2px 6px rgba(238, 102, 39, 0.06);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+/* Ancho mínimo para que no se vean muy chiquitos */
+.filtro-fechas input[type="date"] {
+    min-width: 160px;
+}
+
+.filtro-fechas select {
+    min-width: 150px;
+
+    /* Flechita del select personalizada */
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%235873ff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+}
+
+/* HOVER + FOCUS */
+.filtro-fechas input[type="date"]:hover,
+.filtro-fechas select:hover {
+    border-color: #7ea6ff;
+}
+
+.filtro-fechas input[type="date"]:focus,
+.filtro-fechas select:focus {
+    outline: none;
+    border-color: #eb7e25;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+
+/* BOTÓN BUSCAR */
+.filtro-fechas .btn-filtrar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.filtro-fechas .btn-filtrar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.45);
+}
+
+/* ==========================================================
+   TABLA — ESTILO AZUL MeggaMusic
+========================================================== */
+ 
+/* ===== TABLA BASE ===== */
+.tabla-reporte {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.95rem;
+    color: #333;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin-top: 12px;
+}
+
+/* ===== ENCABEZADO ===== */
+.tabla-reporte thead {
+        background-color: #112335 !important; /* Azul oscuro del sidebar */
+        color: #ffffff;
+    }
+
+    .tabla-reporte thead tr th {
+        border: none;
+        padding: 12px 15px;
+    }
+
+.tabla-reporte th {
+    padding: 14px 12px;
+    text-align: center;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    font-size: 0.92rem;
+}
+
+/* ===== CUERPO ===== */
+.tabla-reporte td {
+    padding: 14px 12px;
+    text-align: center;
+    border-bottom: 1px solid #e8e8e8;
+    background: #fff;
+}
+
+/* ===== RESALTAR NOMBRE ===== */
+.tabla-reporte td:first-child {
+    font-weight: 600;
+    color: #0d97e1;
+}
+
+/* ===== EFECTO HOVER FILAS ===== */
+.tabla-reporte tbody tr {
+    transition: 0.18s ease;
+}
+
+.tabla-reporte tbody tr:hover {
+    background: #f0f8ff; /* azul muy claro */
+}
+
+/* ===== CELDA SIN REGISTROS ===== */
+.sin-registros {
+    background: #fff !important;
+    color: #777 !important;
+}
+
+/* ===== BOTÓN FILTRAR ===== */
+.btn-filtrar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #0d97e1, #13b0ff);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 3px 7px rgba(19,176,255,0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-filtrar:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+/* ===== ACCIONES ===== */
+.btn-accion {
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+}
+
+/* Botón editar */
+.btn-editar {
+    background: #e8f3ff;
+    color: #0a6bd9;
+}
+
+.btn-editar:hover {
+    background: #0a6bd9;
+    color: #fff;
+}
+
+/* Botón eliminar */
+.btn-eliminar {
+    background: #ffeaea;
+    color: #d63838;
+}
+
+.btn-eliminar:hover {
+    background: #d63838;
+    color: #fff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 760px) {
+    .tabla-reporte th,
+    .tabla-reporte td {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+}
+
+
+/* ===== BADGES ===== */
+.badge {
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+    text-transform: capitalize;
+    letter-spacing: 0.3px;
+    border: 1px solid transparent;
+    transition: 0.2s ease;
+}
+
+/* === Colores estilo clienteList === */
+.badge.presente {
+    background: #E9F9EF;
+    color: #1E9B47;
+    border-color: #B6EAC8;
+}
+
+.badge.ausente {
+    background: #FDECEC;
+    color: #D63C3C;
+    border-color: #F3C3C3;
+}
+
+.badge.tardanza {
+    background: #FFF5D9;
+    color: #D49D14;
+    border-color: #F0DCA4;
+}
+
+.badge.permiso {
+    background: #E6F6FA;
+    color: #0F98B1;
+    border-color: #C4E7EE;
+}
+
+.badge.vacaciones {
+    background: #F3EBFE;
+    color: #6C3FB6;
+    border-color: #DCCBF3;
+}
+
+/* ===== BOTÓN REGISTRAR (estilo "Agregar cliente") ===== */
+.btn-agregar {
+    background: #fe5611;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(254, 86, 17, 0.25);
+  white-space: nowrap;
+  margin-left: auto; /* 🔹 se pega al borde derecho */
+}
+
+.btn-agregar:hover {
+  background: linear-gradient(90deg, #ff7b3a, #fe5611);
+  box-shadow: 0 4px 10px rgba(254, 86, 17, 0.3);
+  transform: translateY(-2px)
+}
+
+/* ==========================
+   MODAL GENERAL
+========================== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ==========================
+   CONTENIDO DEL MODAL
+========================== */
+.modal-content {
+  background: #fff;
+  width: 700px;
+  max-width: 95%;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-content h3 {
+  margin-bottom: 22px;
+  font-size: 1.5rem;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==========================
+   FORMULARIO EN 2 COLUMNAS
+========================== */
+.modal-content form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 25px;
+}
+
+.modal-content form textarea,
+.modal-content form .modal-buttons {
+  grid-column: span 2;
+}
+
+/* LABELS */
+.modal-content form label {
+  font-weight: 600;
+  color: #333;
+}
+
+/* CAMPOS */
+.modal-content form input,
+.modal-content form select,
+.modal-content form textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #d8d8d8;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: 0.2s;
+  background: #F9F9F9;
+}
+
+.modal-content form input:focus,
+.modal-content form select:focus,
+.modal-content form textarea:focus {
+  border-color: #0D97E1;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(0, 140, 255, 0.35);
+}
+
+/* ==========================
+   BOTONES DEL MODAL
+========================== */
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.btn-guardar {
+  background: #0BBF65;
+  color: #fff;
+  padding: 11px 24px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-cancelar {
+  background: #E74A4A;
+  color: #fff;
+  padding: 11px 24px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-guardar:hover,
+.btn-cancelar:hover {
+  opacity: 0.85;
+}
+
+/* ==========================
+   ANIMACIÓN
+========================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+@media (max-width: 600px) {
+  .modal-content form {
+    grid-template-columns: 1fr;
+  }
+  .modal-content form textarea,
+  .modal-buttons {
+    grid-column: span 1;
+  }
+}

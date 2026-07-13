@@ -1,0 +1,88 @@
+/* ==========================================================
+   PANEL DE GRÁFICOS — ESTILO PREMIUM AZUL MeggaMusic
+   Glass Effect • Sombras suaves • Diseño moderno ERP
+========================================================== */
+
+/* GRID DE GRÁFICOS */
+.grid-graficos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+/* CAJA DEL GRÁFICO */
+.grafico-box {
+    background: rgba(255, 255, 255, 0.88); /* efecto glass */
+    backdrop-filter: blur(12px);           /* borrosidad bonita */
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(0, 125, 255, 0.12);
+    transition: 0.3s ease;
+}
+
+/* Hover elegante */
+.grafico-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* TÍTULOS DE LOS GRÁFICOS */
+.grafico-box h3 {
+    color: #0d97e1;
+    font-size: 1.2rem;
+    margin-bottom: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* CANVAS — TAMAÑO CONTROLADO */
+.grafico-box canvas {
+    width: 100% !important;
+    height: 220px !important;        /* evita que el gráfico se agrande */
+    max-height: 220px !important;
+}
+
+/* PANTALLAS PEQUEÑAS */
+@media (max-width: 600px) {
+    .grafico-box canvas {
+        height: 200px !important;
+        max-height: 200px !important;
+    }
+}
+
+/* OPCIONAL: SEPARACIÓN EXTRA EN MÓVIL */
+@media (max-width: 450px) {
+    .grid-graficos {
+        gap: 18px;
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================
+   OPCIONAL — TARJETAS DE RESUMEN (si luego quieres agregarlas)
+========================================================== */
+.resumen-box {
+    background: #fff;
+    padding: 18px 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.resumen-box h4 {
+    margin: 0;
+    font-size: 1rem;
+    color: #444;
+}
+
+.resumen-box .valor {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0d97e1;
+}

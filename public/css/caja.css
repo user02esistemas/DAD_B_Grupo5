@@ -1,0 +1,316 @@
+/* ===========================
+   CAJA - ESTILO MODERNO
+=========================== */
+.caja-wrapper.dos-columnas {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.col-caja {
+  flex: 1;
+}
+
+.caja-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+}
+
+/* Responsivo: en celular se apilan */
+@media (max-width: 992px) {
+  .caja-wrapper.dos-columnas {
+    flex-direction: column;
+  }
+}
+
+
+.caja-wrapper {
+    max-width: 1100px;
+    margin: 20px auto 40px;
+    font-family: "Poppins", sans-serif;
+}
+
+/* PANEL PRINCIPAL DE CAJA */
+.panel-caja {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 22px 22px 26px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+/* FONDO DECORATIVO */
+.panel-caja::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(59, 130, 246, 0.22), transparent 60%);
+    pointer-events: none;
+}
+
+.panel-caja h3 {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.panel-caja h3 i {
+    font-size: 1.4rem;
+    color: #2563eb;
+}
+
+.panel-caja p.descripcion-caja {
+    margin: 0 0 18px;
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+/* ESTADO CAJA */
+.estado-caja {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.badge-estado-caja {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-estado-caja.abierta {
+    background: rgba(22, 163, 74, 0.1);
+    color: #15803d;
+}
+
+.badge-estado-caja.cerrada {
+    background: rgba(220, 38, 38, 0.08);
+    color: #b91c1c;
+}
+
+/* GRID RESUMEN CAJA */
+.resumen-caja-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin: 15px 0 22px;
+}
+
+.card-resumen-caja {
+    background: #f9fafb;
+    border-radius: 14px;
+    padding: 12px 14px;
+    border: 1px solid rgba(209, 213, 219, 0.9);
+}
+
+.card-resumen-caja span.label {
+    display: block;
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.card-resumen-caja span.valor {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.card-resumen-caja span.valor.sistema {
+    color: #2563eb;
+}
+
+/* FORMULARIO APERTURA / CIERRE */
+.form-caja {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+
+.form-caja label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 3px;
+}
+
+.form-caja input[type="number"],
+.form-caja textarea {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    padding: 9px 12px;
+    font-size: 0.9rem;
+    background: #f9fafb;
+    transition: all 0.2s ease;
+    resize: vertical;
+}
+
+.form-caja input[type="number"]:focus,
+.form-caja textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    background: #ffffff;
+}
+
+/* BOTONES */
+.btn-aperturar-caja,
+.btn-cerrar-caja {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.btn-aperturar-caja {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(22, 163, 74, 0.35);
+}
+
+.btn-cerrar-caja {
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+}
+
+.btn-aperturar-caja:hover,
+.btn-cerrar-caja:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+}
+
+/* AVISO NO HAY CAJA */
+.caja-vacia {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.caja-vacia-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    font-size: 1.6rem;
+}
+
+/* ===========================
+   HISTORIAL DE CAJA
+=========================== */
+
+.caja-historial-wrapper {
+    max-width: 1150px;
+    margin: 20px auto 40px;
+    font-family: "Poppins", sans-serif;
+}
+
+.tabla-caja-historial {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    font-size: 0.9rem;
+}
+
+.tabla-caja-historial thead {
+    background: #eff4ff;
+}
+
+.tabla-caja-historial th,
+.tabla-caja-historial td {
+    padding: 10px 12px;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tabla-caja-historial th {
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.tabla-caja-historial tbody tr:nth-child(every-odd) {
+    background-color: #f9fafb;
+}
+
+.tabla-caja-historial tbody tr:hover {
+    background: #eef2ff;
+}
+
+/* DIFERENCIA COLOREADA */
+.diferencia-positiva {
+    color: #16a34a;
+    font-weight: 600;
+}
+.diferencia-negativa {
+    color: #b91c1c;
+    font-weight: 600;
+}
+.diferencia-cero {
+    color: #111827;
+}
+
+/* BADGE ESTADO EN HISTORIAL */
+.badge-estado-caja-sm {
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge-estado-caja-sm.abierta {
+    background: rgba(22, 163, 74, 0.10);
+    color: #15803d;
+}
+
+.badge-estado-caja-sm.cerrada {
+    background: rgba(15, 23, 42, 0.06);
+    color: #4b5563;
+}
+
+/* TEXTO SIN REGISTROS */
+.sin-registros-caja {
+    text-align: center;
+    padding: 18px;
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+.sin-registros-caja i {
+    font-size: 1.3rem;
+    margin-right: 6px;
+}

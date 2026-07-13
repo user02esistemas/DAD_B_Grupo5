@@ -1,0 +1,590 @@
+/* ============================================================
+   SIDEBAR — Meggamusic 2026
+   Colapsado: solo iconos (64px). Hover: sidebar completo (256px).
+============================================================ */
+
+:root {
+  --sidebar-w:           256px;
+  --sidebar-w-collapsed: 64px;
+  --sb-bg:           #0b1120;
+  --sb-border:       rgba(255,255,255,0.06);
+  --sb-divider:      rgba(255,255,255,0.05);
+  --sb-text:         #7a8ca4;
+  --sb-text-mid:     #a8b9ce;
+  --sb-text-bright:  #d8e4f0;
+  --sb-accent:       #4CB8EF;
+  --sb-accent-soft:  rgba(76,184,239,0.10);
+  --sb-accent-line:  rgba(76,184,239,0.25);
+  --sb-accent-glow:  rgba(76,184,239,0.18);
+  --sb-hover-bg:     rgba(255,255,255,0.045);
+  --sb-active-bg:    rgba(76,184,239,0.10);
+  --sb-radius:       10px;
+  --sb-transition:   0.20s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset icon animations ───────────────────────── */
+.sidebar i, .sidebar .bi {
+  animation: none !important;
+  transform: none !important;
+  transition: color var(--sb-transition), opacity var(--sb-transition) !important;
+}
+
+/* ── Sidebar container ───────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w-collapsed);
+  min-width: var(--sidebar-w-collapsed);
+  background: var(--sb-bg);
+  height: 100vh;
+  position: fixed;
+  top: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--sb-border);
+  box-shadow: 4px 0 24px rgba(0,0,0,0.30);
+  z-index: 99;
+  overflow: hidden;
+  transition: width 0.30s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.30s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.28s ease;
+}
+
+/* Expanded on desktop hover */
+.sidebar:hover {
+  width: var(--sidebar-w);
+  box-shadow: 6px 0 36px rgba(0,0,0,0.45);
+}
+
+/* Top accent line */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--sb-accent) 40%, var(--sb-accent) 60%, transparent 100%);
+  z-index: 2;
+}
+
+.sidebar.hidden { transform: translateX(-100%); }
+
+/* ── Brand area ──────────────────────────────────── */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem 0.5rem 1rem;
+  min-height: 88px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #1e0a02 0%, #130408 50%, #0b1120 100%);
+  border-bottom: 1px solid var(--sb-border);
+}
+
+/* Blue glow blob */
+.brand::after {
+  content: '';
+  position: absolute;
+  top: -30px; left: 50%;
+  transform: translateX(-50%);
+  width: 200px; height: 90px;
+  background: radial-gradient(ellipse, rgba(76,184,239,0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.brand img {
+  max-width: 36px;
+  height: auto;
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,0.5)) brightness(1.05);
+  position: relative; z-index: 1;
+  transition: max-width 0.30s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar:hover .brand img {
+  max-width: 140px;
+}
+
+.brand-subtitle {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.26);
+  position: relative; z-index: 1;
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 0;
+  max-height: 0;
+  margin-top: 0;
+  transition: opacity 0.20s ease,
+              max-height 0.25s ease,
+              margin-top 0.25s ease;
+}
+
+.sidebar:hover .brand-subtitle {
+  opacity: 1;
+  max-height: 24px;
+  margin-top: 7px;
+}
+
+/* ── Section labels ──────────────────────────────── */
+.section-label {
+  font-size: 0.60rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.22);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 0;
+  max-height: 0;
+  padding: 0 16px;
+  transition: opacity 0.18s ease,
+              max-height 0.22s ease,
+              padding 0.22s ease;
+}
+
+.sidebar:hover .section-label {
+  opacity: 1;
+  max-height: 40px;
+  padding: 16px 16px 4px;
+}
+
+/* ── Nav scroll area ─────────────────────────────── */
+.nav {
+  padding: 4px 0 12px;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.nav::-webkit-scrollbar { width: 3px; }
+.nav::-webkit-scrollbar-track { background: transparent; }
+.nav::-webkit-scrollbar-thumb {
+  background: rgba(254,86,17,0.28);
+  border-radius: 3px;
+}
+.nav::-webkit-scrollbar-thumb:hover { background: rgba(254,86,17,0.50); }
+
+/* ── Icon sizing ─────────────────────────────────── */
+.nav-item i,
+.nav-group > summary > i {
+  width: 18px;
+  text-align: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  opacity: 0.65;
+  transition: color var(--sb-transition), opacity var(--sb-transition) !important;
+}
+
+.nav-sub i {
+  width: 14px;
+  text-align: center;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+  opacity: 0.60;
+  transition: color var(--sb-transition), opacity var(--sb-transition) !important;
+}
+
+/* ── Text hidden in collapsed, visible on hover ───── */
+.nav-item > span,
+.nav-group > summary > span {
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity 0.15s ease,
+              max-width 0.28s cubic-bezier(0.4,0,0.2,1);
+}
+
+.sidebar:hover .nav-item > span,
+.sidebar:hover .nav-group > summary > span {
+  opacity: 1;
+  max-width: 180px;
+  transition: opacity 0.22s ease 0.08s,
+              max-width 0.28s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Nav item (top-level link) ───────────────────── */
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  color: var(--sb-text);
+  text-decoration: none;
+  padding: 11px 0;
+  border-radius: var(--sb-radius);
+  margin: 1px 8px;
+  font-size: 0.845rem;
+  font-weight: 500;
+  position: relative;
+  transition: background var(--sb-transition),
+              color    var(--sb-transition),
+              box-shadow var(--sb-transition),
+              gap 0.28s ease,
+              padding 0.28s ease;
+}
+
+.sidebar:hover .nav-item {
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 10px 16px;
+}
+
+.nav-item:hover {
+  background: var(--sb-hover-bg);
+  color: var(--sb-text-bright);
+}
+.nav-item:hover i { opacity: 1; color: var(--sb-accent); }
+
+.nav-item.active {
+  background: var(--sb-active-bg);
+  color: var(--sb-accent);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--sb-accent), 0 0 18px var(--sb-accent-glow);
+}
+.nav-item.active i { opacity: 1; color: var(--sb-accent); }
+
+/* ── Collapsible groups ──────────────────────────── */
+.nav-group {
+  margin: 1px 8px;
+  border-radius: var(--sb-radius);
+  position: relative;
+}
+
+.nav-group > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  color: var(--sb-text);
+  padding: 11px 0;
+  border-radius: var(--sb-radius);
+  font-size: 0.845rem;
+  font-weight: 500;
+  user-select: none;
+  min-height: 42px;
+  transition: background var(--sb-transition),
+              color var(--sb-transition),
+              gap 0.28s ease,
+              padding 0.28s ease;
+}
+
+.sidebar:hover .nav-group > summary {
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 10px 16px;
+}
+
+.nav-group > summary::-webkit-details-marker { display: none; }
+
+/* Chevron — hidden in collapsed, visible on hover */
+.nav-group > summary::after {
+  content: "\f285";
+  font-family: "bootstrap-icons";
+  margin-left: auto;
+  font-size: 0.65rem;
+  opacity: 0;
+  transition: transform 0.22s cubic-bezier(0.4,0,0.2,1),
+              opacity  0.15s ease;
+}
+
+.sidebar:hover .nav-group > summary::after        { opacity: 0.35; }
+.sidebar:hover .nav-group[open] > summary::after  { transform: rotate(90deg); opacity: 0.75; }
+
+.nav-group > summary:hover {
+  background: var(--sb-hover-bg);
+  color: var(--sb-text-bright);
+}
+.nav-group > summary:hover i { opacity: 1; color: var(--sb-accent); }
+
+/* Open / has-active header */
+.nav-group[open] > summary,
+.nav-group.has-active > summary {
+  color: var(--sb-accent);
+  background: var(--sb-accent-soft);
+}
+.nav-group[open] > summary i,
+.nav-group.has-active > summary i { opacity: 1; color: var(--sb-accent); }
+
+/* Connecting line — only when sidebar is fully hovered */
+.nav-group[open]::after {
+  content: none;
+}
+.sidebar:hover .nav-group[open]::after {
+  content: '';
+  position: absolute;
+  left: 23px;
+  top: 44px;
+  bottom: 8px;
+  width: 1.5px;
+  background: linear-gradient(180deg, var(--sb-accent-line) 0%, rgba(254,86,17,0.04) 100%);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* Sub-items hidden when sidebar collapsed */
+.sidebar:not(:hover) .nav-sub {
+  display: none;
+}
+
+/* Slide-in animation for sub-items */
+.nav-group > .nav-sub {
+  animation: slideDown 0.18s ease-out;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Sub items ───────────────────────────────────── */
+.nav-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sb-text);
+  text-decoration: none;
+  padding: 8px 12px 8px 42px;
+  font-size: 0.815rem;
+  border-radius: 8px;
+  margin: 1px 0;
+  transition: background var(--sb-transition),
+              color    var(--sb-transition),
+              box-shadow var(--sb-transition);
+}
+
+.nav-sub:hover {
+  background: var(--sb-hover-bg);
+  color: var(--sb-text-bright);
+  box-shadow: inset 2px 0 0 rgba(254,86,17,0.35);
+}
+.nav-sub:hover i { opacity: 1; color: var(--sb-accent); }
+
+.nav-sub.active {
+  background: var(--sb-active-bg);
+  color: var(--sb-accent);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--sb-accent);
+  border-radius: 0 8px 8px 0;
+}
+.nav-sub.active i { opacity: 1; color: var(--sb-accent); }
+
+/* ── Logout button ───────────────────────────────── */
+.nav form {
+  margin: 10px 8px 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--sb-divider);
+}
+
+.nav form button.nav-item {
+  width: 100%;
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: var(--sb-text);
+  margin: 0;
+}
+
+.nav form button.nav-item:hover {
+  background: rgba(239,68,68,0.10);
+  color: #fca5a5;
+  border-color: rgba(239,68,68,0.20);
+}
+.nav form button.nav-item:hover i { color: #f87171; opacity: 1; }
+
+/* ── Content area ────────────────────────────────── */
+.content {
+  margin-left: var(--sidebar-w-collapsed);
+  width: calc(100% - var(--sidebar-w-collapsed));
+  background: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  transition: margin-left 0.30s cubic-bezier(0.4, 0, 0.2, 1),
+              width       0.30s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Empuja el contenido cuando el sidebar se expande */
+.sidebar:hover ~ .content {
+  margin-left: var(--sidebar-w);
+  width: calc(100% - var(--sidebar-w));
+}
+
+.main {
+  flex: 1;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.25rem);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── Hamburger toggle ────────────────────────────── */
+.sidebar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.45rem;
+  color: #475569;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 7px;
+  transition: background 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+.sidebar-toggle:hover { background: #f1f5f9; color: var(--sb-accent); }
+
+/* ── Overlay ─────────────────────────────────────── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 1500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(3px);
+}
+.sidebar-overlay.show {
+  display: block;
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── Responsive (mobile ≤ 900px) ─────────────────── */
+@media (max-width: 900px) {
+  .sidebar {
+    width: var(--sidebar-w) !important;
+    min-width: var(--sidebar-w) !important;
+    transform: translateX(-100%);
+    position: fixed;
+    z-index: 2000 !important;
+  }
+  .sidebar.open { transform: translateX(0); }
+
+  /* Restore all text when open on mobile */
+  .sidebar.open .brand img             { max-width: 140px !important; }
+  .sidebar.open .brand-subtitle        { opacity: 1 !important; max-height: 24px !important; margin-top: 7px !important; }
+  .sidebar.open .section-label        { opacity: 1 !important; max-height: 40px !important; padding: 16px 16px 4px !important; }
+  .sidebar.open .nav-item             { justify-content: flex-start !important; gap: 11px !important; padding: 10px 16px !important; }
+  .sidebar.open .nav-item > span      { opacity: 1 !important; max-width: 180px !important; }
+  .sidebar.open .nav-group > summary  { justify-content: flex-start !important; gap: 11px !important; padding: 10px 16px !important; }
+  .sidebar.open .nav-group > summary > span { opacity: 1 !important; max-width: 180px !important; }
+  .sidebar.open .nav-group > summary::after { opacity: 0.35 !important; }
+  .sidebar.open .nav-sub              { display: flex !important; }
+
+  .sidebar-toggle { display: block; }
+  .content { margin-left: 0 !important; width: 100% !important; }
+  .topbar  { padding-left: 56px !important; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  :root { --sidebar-w: 232px; }
+}
+
+/* ── Notification bell ───────────────────────────── */
+.notificacion-container { position: relative; display: inline-block; }
+
+.notificacion-bell {
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: #64748b;
+  padding: 7px;
+  transition: color 0.2s, transform 0.2s;
+  position: relative;
+  display: inline-flex;
+}
+.notificacion-bell:hover { color: var(--sb-accent); transform: scale(1.1); }
+
+.notificacion-badge {
+  position: absolute;
+  top: 0; right: 0;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px; font-weight: 700;
+  min-width: 18px; height: 18px;
+  padding: 0 3px;
+  border-radius: 50px;
+  display: flex; align-items: center; justify-content: center;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 6px rgba(239,68,68,0.5);
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.2); }
+}
+
+.notificacion-dropdown {
+  display: none;
+  position: absolute;
+  top: 115%; right: 0;
+  width: 310px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+  overflow: hidden;
+  z-index: 2000;
+  animation: fadePopup 0.22s ease forwards;
+}
+
+@keyframes fadePopup {
+  from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.notificacion-dropdown.show { display: block; }
+
+.notificacion-header {
+  background: linear-gradient(135deg, var(--sb-accent), #ff8847);
+  padding: 13px 16px;
+  color: #fff; font-weight: 700; font-size: 13px;
+  display: flex; align-items: center; gap: 9px;
+}
+
+.notificacion-body { max-height: 300px; overflow-y: auto; }
+.notificacion-body::-webkit-scrollbar { width: 5px; }
+.notificacion-body::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+
+.notificacion-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 13px 15px;
+  text-decoration: none; color: inherit; cursor: pointer;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.18s, transform 0.18s;
+}
+.notificacion-item:hover { background: #fafafa; transform: translateX(3px); }
+.notificacion-item:last-child { border-bottom: none; }
+
+.notificacion-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: #fff; flex-shrink: 0;
+}
+
+.notificacion-info { flex: 1; }
+.notificacion-titulo   { font-weight: 600; font-size: 13px; color: #1e293b; }
+.notificacion-cantidad { font-size: 12px; color: #64748b; }
+
+.notificacion-empty {
+  text-align: center; padding: 32px 16px;
+  color: #94a3b8; font-size: 13px;
+}
+.notificacion-empty i { font-size: 2.4rem; display: block; margin-bottom: 8px; color: #cbd5e1; }
+
+/* ── User icon ───────────────────────────────────── */
+.icon-user {
+  font-size: 1.75rem; color: var(--sb-accent);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: color 0.2s, transform 0.2s; cursor: pointer;
+}
+.icon-user:hover { color: #d94a0f; transform: scale(1.08); }

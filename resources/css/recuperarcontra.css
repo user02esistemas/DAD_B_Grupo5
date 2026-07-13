@@ -1,0 +1,225 @@
+/* ==== RESET GENERAL ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top left, #ffb347, #ffcc33, #ff5e62, #e52e71);
+  background-size: 300% 300%;
+  animation: bgMove 8s ease-in-out infinite;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  overflow-x: hidden;
+  color: #333;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==== CONTENEDOR PRINCIPAL ==== */
+.recovery-container {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  padding: 45px 50px;
+  border-radius: 18px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 480px;
+  animation: fadeIn 0.6s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==== ENCABEZADO ==== */
+.recovery-header i {
+  font-size: 70px;
+  color: #ff5a00;
+  margin-bottom: 10px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.recovery-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.recovery-header p {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+/* ==== ALERTAS ==== */
+.alert {
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.alert i {
+  font-size: 20px;
+}
+
+.alert-error {
+  background: #ffe5e5;
+  color: #b71c1c;
+  border-left: 5px solid #f44336;
+}
+
+/* ==== INPUTS ==== */
+.input-group {
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.input-group label {
+  font-weight: 600;
+  color: #444;
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.input-group label i {
+  color: #ff5a00;
+  margin-right: 6px;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 13px 15px;
+  padding-right: 45px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #ff5a00;
+  box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.15);
+}
+
+/* ==== ICONO OJO ==== */
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #999;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.toggle-password:hover {
+  color: #ff5a00;
+}
+
+/* ==== FUERZA DE CONTRASEÑA ==== */
+.password-strength {
+  height: 6px;
+  border-radius: 3px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  background: #eee;
+  display: none;
+}
+
+.password-strength.show { display: block; }
+.password-strength.weak { background: linear-gradient(90deg, #ff4d4d 40%, #eee 40%); }
+.password-strength.medium { background: linear-gradient(90deg, #ffa500 70%, #eee 70%); }
+.password-strength.strong { background: linear-gradient(90deg, #00c853 100%, #00c853 100%); }
+
+/* ==== BOTÓN SUBMIT ==== */
+.btn-submit {
+  width: 100%;
+  padding: 14px 0;
+  background: linear-gradient(120deg, #ff8a00, #e52e71);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-submit i { font-size: 18px; }
+
+.btn-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(229, 46, 113, 0.4);
+}
+
+/* ==== BOTÓN VOLVER ==== */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 25px;
+  color: #ff5a00;
+  text-decoration: none;
+  font-weight: 600;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.back-btn i { font-size: 18px; }
+
+.back-btn:hover {
+  color: #e52e71;
+  gap: 10px;
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 480px) {
+  .recovery-container {
+    padding: 35px 25px;
+  }
+  .recovery-header h2 {
+    font-size: 24px;
+  }
+  .btn-submit {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,411 @@
+
+/* ==========================================================
+                RELOJ (ajustado para reporte)
+========================================================== */
+.reloj {
+  font-size: clamp(13px, 2vw, 17px);
+  font-weight: bold;
+  color: #fff;
+  margin-left: clamp(10px, 2vw, 20px);
+  padding: clamp(6px, 1.2vw, 10px) clamp(10px, 2vw, 18px);
+  background-color: #505050;
+  border-radius: 8px;
+  display: inline-block;
+  box-shadow: 0 4px 8px rgba(39, 38, 38, 0.2);
+  font-family: 'Arial', sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+/* Cambio de color de fondo al pasar el ratón */
+.reloj:hover {
+  background-color: #949494;
+  cursor: pointer;
+}
+
+.reloj span {
+  animation: blink 1s infinite step-start;
+}
+
+@keyframes blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  50.1%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================
+                CUERPO GENERAL
+========================================================== */
+
+
+/* ==========================================================
+                CONTENEDOR DEL CONTENIDO
+========================================================== */
+.content {
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100vh;
+}
+
+.main {
+  margin: 20px auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+
+
+/* ==========================================================
+                TOPBAR (copiado exacto de dashboard.css)
+========================================================== */
+.topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  background: var(--topbar-bg);
+  height: clamp(60px, 10vw, 90px);
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  border-bottom: 2px solid #e0e0e0;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.welcome-text {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  font-size: clamp(1.1rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+  min-width: 0;
+  padding-right: clamp(0.5rem, 2vw, 1rem);
+}
+
+.welcome-text h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.75rem);
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.welcome-text span {
+  font-weight: 500;
+}
+
+.icon-btn {
+  border: none;
+  background: none;
+  width: clamp(32px, 5vw, 42px);
+  height: clamp(32px, 5vw, 42px);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: clamp(16px, 2.5vw, 22px);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.icon-btn:hover {
+  color: #57df57;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.5vw, 0.875rem);
+  font-size: clamp(0.8rem, 1.5vw, 0.9375rem);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.user-icon {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: #000000;
+  flex-shrink: 0;
+}
+
+.bell {
+  color: #ff9400;
+  font-size: clamp(16px, 2.5vw, 20px);
+  cursor: pointer;
+  transition: color 0.3s ease;
+  order: -1;
+  flex-shrink: 0;
+}
+
+.bell:hover {
+  color: #ff7a00;
+}
+
+.user strong {
+  color: #fe5611;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: clamp(100px, 15vw, 200px);
+}
+
+/* ==========================================================
+                HEADER REPORTE
+========================================================== */
+.reporte-header {
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #f4f8fb;
+  border-radius: 8px;
+
+}
+
+/* ==== BOTÓN EXCEL ==== */
+.btn-excel {
+  background: linear-gradient(135deg, #1d6f42, #217346);
+  color: #fff !important;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 3px 8px rgba(29, 111, 66, 0.3);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-excel:hover {
+  background: linear-gradient(135deg, #155a35, #1a5f3d);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(29, 111, 66, 0.4);
+}
+
+.btn-excel i {
+  font-size: 1.1rem;
+}
+
+/* ==========================================================
+                FILTRO DE FECHAS
+========================================================== */
+/* ===== FILTRO DE FECHAS ===== */
+.filtro-fechas {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  background: #f4f8fb;
+  padding: 15px 20px;
+  border-radius: 10px;
+  border-left: 4px solid #0da0f8;
+}
+
+.filtro-fechas label {
+  font-weight: 600;
+  color: #333;
+}
+
+.filtro-fechas input[type="date"] {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  outline: none;
+  transition: 0.2s;
+}
+
+.filtro-fechas input[type="date"]:focus {
+  border-color: #0da0f8;
+}
+
+/* ===== BOTÓN FILTRAR ===== */
+.btn-filtrar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #0d97e1, #13b0ff);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 3px 7px rgba(19, 176, 255, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-filtrar:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+
+/* ==========================================================
+            FINANZAS CARDS – DISEÑO MODERNO PREMIUM
+========================================================== */
+
+.titulo-resultados {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #2c2c2c;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  margin-top: 40px;
+}
+
+/* ================================================
+      GRID
+================================================ */
+.grid-cards-finanzas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 25px;
+}
+
+/* ================================================
+      CARD – NUEVO ESTILO
+================================================ */
+.card-finanza {
+  background: #e6e6e6;
+  border-radius: 18px;
+  padding: 30px 25px;
+  position: relative;
+  overflow: hidden;
+
+  /* borde superior moderno */
+  border-top: 6px solid transparent;
+
+  /* sombra moderna */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+  transition: all 0.25s ease;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-finanza:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Titulo */
+.card-finanza h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Texto */
+.card-finanza p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #555;
+}
+
+.card-finanza strong {
+  font-size: 1.4rem;
+  color: #111;
+}
+
+/* ICONO GRANDE DE FONDO */
+.card-finanza::after {
+  content: attr(data-icon);
+  position: absolute;
+  right: 10px;
+  bottom: -5px;
+  font-size: 4.5rem;
+  opacity: 0.12;
+  color: #000;
+}
+
+/* ================================================
+      COLORES (BORDE SUPERIOR)
+================================================ */
+.card-ventas {
+  border-top-color: #27ae60;
+}
+
+.card-compras {
+  border-top-color: #e74c3c;
+}
+
+.card-utilidad {
+  border-top-color: #2980b9;
+}
+
+/* ================================================
+      RESPONSIVE
+================================================ */
+@media (max-width: 1000px) {
+  .grid-cards-finanzas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .grid-cards-finanzas {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .grid-cards-finanzas {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .welcome-text {
+    flex: 1 1 100%;
+    font-size: 1.4rem;
+  }
+
+  .user {
+    font-size: 12px;
+  }
+
+  .reloj {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+
+  .card-finanza {
+    text-align: center;
+  }
+
+  .main {
+    padding: 20px;
+  }
+}

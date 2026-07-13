@@ -1,0 +1,245 @@
+/* ==== SECCIÓN PRINCIPAL ==== */
+.main {
+  flex: 1;
+  padding: 30px 50px 40px 50px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ==== CABECERA DE REPORTE ==== */
+.reporte-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 20px;
+}
+
+.reporte-header h3 {
+  margin: 0;
+  flex: 1;
+}
+
+/* ==== BOTÓN EXCEL ==== */
+.btn-excel {
+  background: linear-gradient(135deg, #1d6f42, #217346);
+  color: #fff !important;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 3px 8px rgba(29, 111, 66, 0.3);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-excel:hover {
+  background: linear-gradient(135deg, #155a35, #1a5f3d);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(29, 111, 66, 0.4);
+}
+
+.btn-excel i {
+  font-size: 1.1rem;
+}
+
+/* ===== FILTRO DE FECHAS ===== */
+.filtro-fechas {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  background: #f4f8fb;
+  padding: 15px 20px;
+  border-radius: 10px;
+  border-left: 4px solid #0da0f8;
+}
+
+.filtro-fechas label {
+  font-weight: 600;
+  color: #333;
+}
+
+.filtro-fechas input[type="date"] {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  outline: none;
+  transition: 0.2s;
+}
+
+.filtro-fechas input[type="date"]:focus {
+  border-color: #0da0f8;
+}
+
+/* ===== BOTÓN FILTRAR ===== */
+.btn-filtrar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #0d97e1, #13b0ff);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 3px 7px rgba(19,176,255,0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-filtrar:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ===== TABLA DE REPORTES ===== */
+.tabla-reporte {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  table-layout: fixed;
+  margin-top: 20px;
+}
+
+.tabla-reporte thead th {
+  background: linear-gradient(135deg, #0d97e1, #13b0ff);
+  padding: 14px 12px;
+  font-weight: 600;
+  text-align: center;
+  color: #fff;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: none;
+}
+
+.tabla-reporte td {
+  padding: 15px 12px; /* Incremento en el padding de las celdas */
+  text-align: center;
+  white-space: normal;
+  word-wrap: break-word;
+  border-top: 1px solid #f3f3f3;
+  color: #333;
+}
+
+.tabla-reporte thead th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.tabla-reporte thead th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.tabla-reporte tbody tr {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+  transition: all 0.25s ease;
+}
+
+.tabla-reporte tbody tr:hover {
+  transform: translateY(-3px);
+  background-color: #f0f8ff;
+  box-shadow: 0 5px 15px rgba(13, 151, 225, 0.15);
+}
+
+.tabla-reporte td {
+  padding: 14px 12px;
+  text-align: center;
+  white-space: normal;
+  word-wrap: break-word;
+  border-top: 1px solid #f3f3f3;
+  color: #333;
+}
+
+.tabla-reporte td:first-child {
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.tabla-reporte td:last-child {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+/* ===== TÍTULOS ===== */
+h3 {
+  color: #0b3558;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* ===== TOTALES ===== */
+.tabla-reporte .total-row {
+  background: #f8f9fa !important;
+  font-weight: bold;
+  border-top: 2px solid #0d97e1;
+}
+
+.tabla-reporte .total-row td {
+  padding: 15px 12px;
+  font-size: 1rem;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1400px) {
+  .main { padding: 25px 35px; }
+}
+
+@media (max-width: 1200px) {
+  .main { padding: 20px 25px; }
+}
+
+@media (max-width: 1200px) {
+  .reporte-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .btn-excel {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .filtro-fechas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filtro-fechas input[type="date"] {
+    width: 100%;
+  }
+
+  .btn-filtrar {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .tabla-reporte {
+    font-size: 0.85rem;
+  }
+  
+  .tabla-reporte th,
+  .tabla-reporte td {
+    padding: 10px 8px;
+  }
+  
+  .main {
+    padding: 15px 20px;
+  }
+}

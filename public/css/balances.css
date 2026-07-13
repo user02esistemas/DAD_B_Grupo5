@@ -1,0 +1,208 @@
+/* ============================
+   BALANCES — ESTILO PANEL ERP
+   Compatible con tu dashboard actual
+============================ */
+
+/* Contenedor principal de la página (dentro de .content) */
+.main {
+  flex: 1;
+  padding: 30px 40px 40px;
+  box-sizing: border-box;
+}
+
+/* ===== BOTÓN EXPORTAR EXCEL ===== */
+.acciones-reporte {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-exportar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-exportar.excel {
+  background: linear-gradient(135deg, #1d6f42, #217346);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(29, 111, 66, 0.3);
+}
+
+.btn-exportar.excel:hover {
+  background: linear-gradient(135deg, #217346, #28a745);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(29, 111, 66, 0.4);
+}
+
+.btn-exportar i {
+  font-size: 1.1rem;
+}
+
+/* ===== CABECERA DEL BALANCE ===== */
+.balances-header {
+  margin-bottom: 25px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f5fbff, #e6f4ff);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 6px 14px rgba(15, 69, 97, 0.12);
+}
+
+.balances-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #123047;
+  font-weight: 700;
+}
+
+.balances-header .sub {
+  font-size: 0.9rem;
+  color: #60758a;
+}
+
+/* ===== CARDS RESUMEN SUPERIOR ===== */
+.resumen-balances {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.card-resumen {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(11, 142, 185, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-resumen .label {
+  font-size: 0.9rem;
+  color: #6c7a89;
+}
+
+.card-resumen .monto {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0d2e3e;
+}
+
+.card-resumen .tag {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-block;
+  background: rgba(20, 95, 208, 0.08);
+  color: #2f78a8;
+}
+
+/* Estados visuales para utilidad positiva / negativa */
+.card-resumen.utilidad-positiva .monto {
+  color: #1c9c5a;
+}
+.card-resumen.utilidad-negativa .monto {
+  color: #d93245;
+}
+.card-resumen.utilidad-negativa .tag {
+  background: rgba(217, 50, 69, 0.12);
+  color: #b32236;
+}
+
+/* ===== TABLA DE BALANCES ===== */
+.tabla-wrapper {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+  padding: 18px 18px 6px;
+  border: 1px solid rgba(11, 142, 185, 0.16);
+  overflow-x: auto;
+}
+
+/* Tabla */
+.tabla-balances,
+.tabla-reporte {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 0.9rem;
+  color: #253645;
+}
+
+/* Encabezado */
+.tabla-balances thead tr,
+.tabla-reporte thead tr {
+  background: #f3f8fc;
+}
+
+.tabla-balances th,
+.tabla-reporte th {
+  padding: 11px 10px;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 1px solid #dde6f0;
+  color: #41566c;
+  white-space: nowrap;
+}
+
+/* Cuerpo */
+.tabla-balances td,
+.tabla-reporte td {
+  padding: 10px 10px;
+  border-bottom: 1px solid #edf2f7;
+  text-align: center;
+}
+
+/* Filas zebra */
+.tabla-balances tbody tr:nth-child(even),
+.tabla-reporte tbody tr:nth-child(even) {
+  background: #fafcfe;
+}
+
+/* Hover fila */
+.tabla-balances tbody tr:hover,
+.tabla-reporte tbody tr:hover {
+  background: #eef7ff;
+}
+
+/* Columna de utilidad con colores */
+.tabla-balances td.col-utilidad,
+.tabla-reporte td.col-utilidad {
+  font-weight: 600;
+}
+
+.tabla-balances td.col-utilidad.positiva,
+.tabla-reporte td.col-utilidad.positiva {
+  color: #1c9c5a;
+}
+
+.tabla-balances td.col-utilidad.negativa,
+.tabla-reporte td.col-utilidad.negativa {
+  color: #d93245;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .main {
+    padding: 20px 16px 28px;
+  }
+
+  .balances-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

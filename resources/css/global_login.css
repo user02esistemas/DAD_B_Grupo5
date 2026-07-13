@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* los estilos globales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    padding: 1rem;
+}
+
+/* el de los contenedores*/
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    min-height: 100vh;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.form-container::before,   /* imagen de fondo */
+.form-containerr::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://wallpapers.com/images/high/musical-instrument-classical-violin-on-dark-background-w90qtdtqo4q7f6la.webp');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.5) saturate(0.7);
+    z-index: -1;
+}
+
+/* la parte del loguito con el texto */
+.logo {
+    width: min(350px, 90vw);
+    max-width: 100%;
+    height: auto;
+    min-height: 300px;
+    position: relative;
+    overflow: hidden;    /* respete bordes contenedor */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid white;
+    border-radius: 0.5rem;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo-img {
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.logo-img img {
+    width: min(100%, 120px);
+    height: auto;
+}
+
+.logo p {
+    width: 90%;
+    margin: auto;
+    color: white;
+    text-align: center;
+    font-weight: 300;
+    line-height: 1.5;
+    margin-top: 1rem;
+    font-size: clamp(0.875rem, 2vw, 1rem);
+}
+
+.logo h3 {
+    width: 90%;
+    margin: auto;
+    color: #fe5611;
+    text-align: center;
+    font-weight: 500;
+    margin-top: 1rem;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+}
+
+.link {
+    width: 100%;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.link a {
+    color: white;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.link a:hover {
+    text-decoration: underline;
+}
+
+/* la seccion del logueo - derecha*/
+.login-box {
+    border-radius: 0.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    backdrop-filter: blur(15px);    /* opaco */
+    -webkit-backdrop-filter: blur(10px); /* navegadores comp */
+    width: min(320px, 90vw);
+    max-width: 100%;
+    text-align: center;
+    border: 1px solid white;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+h2 {
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    color: #fe5611;
+}
+
+.input-field {
+    position: relative;
+    border-bottom: 2px solid #fff5ed;
+    margin: 1rem 0;
+}
+
+.input-field label {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);    /* letras suben */
+    color: #ffa971;
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+    pointer-events: none;
+    transition: 0.15s ease;
+    background: transparent;
+    padding: 0 0.25rem;
+}
+
+.input-field input {
+    width: 100%;
+    height: 2.5rem;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    color: #fff5ed;
+}
+
+/* Corregir fondo blanco del autocompletado del navegador */
+.input-field input:-webkit-autofill,
+.input-field input:-webkit-autofill:hover,
+.input-field input:-webkit-autofill:focus,
+.input-field input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px transparent inset !important;
+    -webkit-text-fill-color: #fff5ed !important;
+    background-color: transparent !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Cuando el input tiene autocompletado, subir el label */
+.input-field input:-webkit-autofill~label {
+    font-size: 0.8rem;
+    top: 10px;
+    transform: translateY(-120%);
+}
+
+.input-field input:focus~label,
+.input-field input:valid~label {
+    font-size: 0.8rem;
+    top: 10px;
+    transform: translateY(-120%);
+}
+
+.login-box a {
+    color: #efefef;
+    text-decoration: none;
+    font-size: clamp(0.875rem, 2vw, 1rem);
+}
+
+.login-box a:hover {
+    text-decoration: underline;
+}
+
+button {
+    background: #fe5611;
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border: none;
+    padding: clamp(0.75rem, 2vw, 1rem) clamp(1rem, 3vw, 1.5rem);
+    cursor: pointer;
+    border-radius: 0.25rem;
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    border: 2px solid transparent;
+    transition: 0.3s ease;
+    margin-top: 15px;
+}
+
+button:hover {
+    color: #fff;
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* la seccion del logueate con redes */
+.login {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+}
+
+.login p {
+    color: white;
+    font-weight: 300;
+    font-size: clamp(0.75rem, 2vw, 0.875rem);
+    letter-spacing: 0.5px;
+}
+
+.login-redes {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.redes {
+    border: 1px solid white;
+    border-radius: 50%;
+    width: clamp(35px, 8vw, 45px);
+    height: clamp(35px, 8vw, 45px);
+    display: grid;
+    place-items: center;
+    font-size: clamp(0.875rem, 2vw, 1.125rem);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.redes:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.1);
+}
+
+/* contenedor en reversa para el registro*/
+.form-containerr {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    flex-direction: row-reverse;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 1rem;
+}
+
+.link {
+    width: 100%;
+    margin-top: 0.75rem;
+    text-align: center;
+}
+
+.link a {
+    color: white;
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.link a:hover {
+    text-decoration: underline;
+    color: #fe5611;
+}
+
+/* MEDIA QUERIES PARA RESPONSIVIDAD */
+
+/* Móviles pequeños (< 480px) */
+@media (max-width: 479px) {
+    body {
+        padding: 0.5rem;
+    }
+    
+    .form-container,
+    .form-containerr {
+        flex-direction: column-reverse;
+        gap: 1rem;
+        padding: 0.5rem;
+    }
+    
+    .logo,
+    .login-box {
+        width: 95vw;
+        max-width: 100%;
+    }
+    
+    .logo {
+        min-height: auto;
+        padding: 1rem;
+    }
+    
+    .logo-img {
+        margin-bottom: 0.5rem;
+    }
+    
+    .input-field {
+        margin: 0.75rem 0;
+    }
+}
+
+/* Móviles medianos (480px - 768px) */
+@media (min-width: 480px) and (max-width: 768px) {
+    body {
+        padding: 0.75rem;
+    }
+    
+    .form-container,
+    .form-containerr {
+        flex-direction: column-reverse;
+        gap: 1.5rem;
+        padding: 0.75rem;
+    }
+    
+    .logo,
+    .login-box {
+        width: 90vw;
+        max-width: 400px;
+    }
+    
+    button {
+        margin-top: 1rem;
+    }
+}
+
+/* Tablets (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .form-container,
+    .form-containerr {
+        gap: 1.5rem;
+    }
+    
+    .logo,
+    .login-box {
+        width: 80vw;
+        max-width: 350px;
+    }
+}
+
+/* Desktop (> 1024px) */
+@media (min-width: 1025px) {
+    .form-container,
+    .form-containerr {
+        justify-content: center;
+        gap: 2rem;
+    }
+    
+    .logo,
+    .login-box {
+        width: 350px;
+        min-width: 350px;
+    }
+}

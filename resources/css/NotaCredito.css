@@ -1,0 +1,382 @@
+* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        padding: 20px;
+        background: #fff;
+    }
+    
+    .no-print {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        z-index: 1000;
+    }
+    
+    .no-print button {
+        padding: 10px 20px;
+        margin: 0 5px;
+        cursor: pointer;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+    
+    .no-print button:hover {
+        background: #0056b3;
+    }
+    
+    /* Header con logo y datos RUC */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #000;
+    }
+    
+    .company-info {
+        flex: 1;
+    }
+    
+    .company-logo {
+        font-family: 'Arial Black', sans-serif;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    
+    .company-name {
+        font-size: 10px;
+        font-weight: bold;
+        margin-bottom: 3px;
+    }
+    
+    .company-address {
+        font-size: 9px;
+        line-height: 1.4;
+    }
+    
+    .ruc-box {
+        border: 2px solid #000;
+        padding: 15px;
+        text-align: center;
+        min-width: 220px;
+    }
+    
+    .ruc-box .ruc-title {
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .ruc-box .doc-title {
+        font-size: 11px;
+        margin: 8px 0;
+    }
+    
+    .ruc-box .doc-number {
+        font-size: 13px;
+        font-weight: bold;
+    }
+    
+    /* Documento que modifica */
+    .modifica-section {
+        margin: 15px 0;
+        padding: 10px;
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+    }
+    
+    .modifica-section h3 {
+        font-size: 11px;
+        margin-bottom: 8px;
+        text-decoration: underline;
+    }
+    
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+    
+    .info-row {
+        display: flex;
+        gap: 5px;
+        font-size: 10px;
+    }
+    
+    .info-row strong {
+        min-width: 80px;
+    }
+    
+    /* Tabla de productos */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+    }
+    
+    table thead {
+        background: #f0f0f0;
+    }
+    
+    table th, table td {
+        border: 1px solid #999;
+        padding: 6px;
+        text-align: left;
+        font-size: 10px;
+    }
+    
+    table th {
+        font-weight: bold;
+        text-align: center;
+    }
+    
+    table td.center {
+        text-align: center;
+    }
+    
+    table td.right {
+        text-align: right;
+    }
+    
+    /* Totales */
+    .totales-section {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+    
+    .total-words {
+        flex: 1;
+        font-size: 10px;
+        font-weight: bold;
+        padding: 10px;
+        border: 1px solid #999;
+        margin-right: 20px;
+    }
+    
+    .totales-grid {
+        min-width: 250px;
+    }
+    
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 10px;
+        border: 1px solid #999;
+        border-bottom: none;
+        font-size: 10px;
+    }
+    
+    .total-row:last-child {
+        border-bottom: 1px solid #999;
+        background: #f0f0f0;
+        font-weight: bold;
+    }
+    
+    .total-row .label {
+        font-weight: bold;
+    }
+    
+    /* QR y footer */
+    .footer-section {
+        margin-top: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+    
+    .qr-code {
+        text-align: center;
+    }
+    
+    .qr-code img {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .footer-text {
+        flex: 1;
+        padding-left: 20px;
+        font-size: 9px;
+        line-height: 1.6;
+    }
+    
+    .footer-text p {
+        margin: 5px 0;
+    }
+    
+/* === CONTENEDOR DE BOTONES === */
+.no-print.action-buttons {
+    position: fixed;
+    bottom: -520px;       /* ← Ahora sí abajo */
+    right: 20px;        /* ← Ahora sí a la derecha */
+    display: flex;
+    flex-direction: row; /* ← Horizontal */
+    align-items: center;
+    gap: 12px;
+    z-index: 9999;
+}
+/*modal y boton whatsapp */
+.modal-ws {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-ws-content {
+    background: #fff;
+    padding: 20px;
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.modal-ws-content h3 {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.modal-ws-content input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.ws-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-enviar {
+    background: #25D366;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-cerrar {
+    background: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Estilo botón whatsapp */
+.btn-whatsapp {
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.btn-whatsapp:hover {
+    background: #1ebe5d;
+}
+
+
+/* === BOTONES === */
+.btn-action {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+
+    background: #1b2a47;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+
+    transition: 0.25s ease-in-out;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+}
+
+.btn-action:hover {
+    transform: translateY(-3px);
+}
+
+/* Colores */
+.btn-action.imprimir {
+    background: #28a745;
+}
+.btn-action.imprimir:hover {
+    background: #1e7e34;
+}
+
+.btn-action.cerrar {
+    background: #dc3545;
+}
+.btn-action.cerrar:hover {
+    background: #b52a37;
+}
+
+/* No se imprimen */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
+
+
+
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+        
+        body {
+            padding: 10px;
+        }
+
+        /* Ocultar URL que el navegador agrega automáticamente */
+        @page {
+            margin: 0.5cm;
+        }
+    }
+
+    /* Ocultar URL en el PDF */
+    @page {
+        margin: 1cm;
+        size: A4;
+    }
+    
+    /* Forzar que no aparezca nada en los márgenes */
+    html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    body {
+        margin: 0;
+        padding: 20px;
+    }

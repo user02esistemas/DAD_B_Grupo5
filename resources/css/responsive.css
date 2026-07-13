@@ -1,0 +1,236 @@
+/* ==========================================================
+   RESPONSIVE GENERAL (TABLET Y TELÉFONOS)
+===========================================================*/
+
+/* ----- Ajustes para <= 1024px (Tablet horizontal) ----- */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 100%;
+        padding: 0 15px;
+    }
+
+    .products-cards {
+        justify-content: center;
+        gap: 1.5rem;
+    }
+
+    .informacion .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+/* ==========================================================
+   RESPONSIVE TABLET (<= 768px)
+===========================================================*/
+@media (max-width: 768px) {
+
+    /* ----- HERO & SLIDER ----- */
+    .hero {
+        margin-top: 68px;
+    }
+
+    .galeria-ctn {
+        height: 28vh !important;
+    }
+
+    .swiper {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .swiper-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* ----- INFORMACIÓN (Tarjetas) ----- */
+    .informacion {
+        padding: 2rem 1rem;
+    }
+
+    .informacion .container {
+        max-width: 100%;
+        padding: 0 15px;
+    }
+
+    .informacion .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .informacion .card {
+        padding: 15px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+    }
+
+    .informacion .icon {
+        width: 40px;
+        height: 40px;
+        margin-right: 12px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .informacion .card-body {
+        flex: 1;
+    }
+
+    .informacion .card-title {
+        font-size: 0.95rem;
+        margin-bottom: 5px;
+    }
+
+    .informacion .card-subtitle {
+        font-size: 0.8rem;
+    }
+
+    .informacion b {
+        font-size: 0.8rem;
+    }
+
+    /* ----- PRODUCTOS ----- */
+    .productos-ctn {
+        max-width: 95%;
+        margin: auto;
+    }
+
+    .products-cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.2rem;
+    }
+
+    .card-hover img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+}
+
+/* ==========================================================
+   RESPONSIVE CELULAR (<= 480px)
+===========================================================*/
+@media (max-width: 480px) {
+
+    /* ----- CONTENEDOR GENERAL ----- */
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 10px;
+    }
+
+    /* ----- INFORMACIÓN (Tarjetas en columna única) ----- */
+    .informacion {
+        padding: 1.5rem 0.5rem;
+    }
+
+    .informacion .container {
+        padding: 0 10px;
+    }
+
+    .informacion .grid {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .informacion .col {
+        width: 100%;
+    }
+
+    .informacion .card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1.2rem;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .informacion .card-body {
+        width: 100%;
+        text-align: center;
+    }
+
+    .informacion .icon {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 12px;
+        margin-right: 0;
+    }
+
+    .informacion .card-title {
+        font-size: 1rem;
+        margin-bottom: 6px;
+    }
+
+    .informacion .card-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .informacion b {
+        font-size: 0.85rem;
+        margin: 5px 0;
+    }
+
+    /* ----- PRODUCTOS ----- */
+    .productos-ctn {
+        width: 90%;
+    }
+
+    .products-cards {
+        gap: 1rem;
+    }
+
+    .card-hover img {
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    .overlay a {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* ==========================================================
+   SUPER RESPONSIVE (<= 360px)
+===========================================================*/
+@media (max-width: 360px) {
+
+    .informacion {
+        padding: 1rem 0.5rem;
+    }
+
+    .informacion .card {
+        padding: 1rem;
+    }
+
+    .informacion .icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .informacion .card-title {
+        font-size: 0.9rem;
+    }
+
+    .informacion .card-subtitle {
+        font-size: 0.75rem;
+    }
+
+    .informacion b {
+        font-size: 0.75rem;
+    }
+
+    .overlay a {
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,166 @@
+/* ====== INFO DE RECOJO ====== */
+.info-recojo {
+    background: #e3f2fd;
+    border: 1px solid #90caf9;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.info-recojo i {
+    color: #1976d2;
+    font-size: 1.3rem;
+}
+
+/* ====== FILTROS ====== */
+.filtros-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Buscador */
+.buscar {
+    background: #fff;
+    border: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 250px;
+}
+.buscar i {
+    margin-right: 6px;
+    color: #888;
+}
+.buscar input {
+    border: none;
+    outline: none;
+    flex: 1;
+}
+
+/* Select de estado */
+#filtroEstado {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    min-width: 180px;
+}
+
+/* ====== BADGES ====== */
+/* ====== BADGES (estados) ====== */
+.badge-estado {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    
+}
+.badge-estado i {
+    font-size: 13px;             /* tamaño ideal */
+    margin-top: -1px;            /* alineación fina */
+}
+/* COLORES */
+.badge-envio {
+    background: #e91e63;
+    color: #fff;
+}
+
+.badge-recojo {
+    background: #00bcd4;
+    color: #fff;
+}
+.badge-pendiente { background: #ffc107; color: #000; }
+.badge-confirmado { background: #17a2b8; color: #fff; }
+.badge-preparacion { background: #6f42c1; color: #fff; }
+.badge-listo { background: #007bff; color: #fff; }
+.badge-enviado { background: #20c997; color: #fff; }
+.badge-entregado { background: #28a745; color: #fff; }
+.badge-cancelado { background: #dc3545; color: #fff; }
+
+
+/* ===== CONTACTO (Email / Teléfono) ===== */
+.contacto-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.5px;
+    line-height: 1.3;
+}
+
+.contacto-info i {
+    font-size: 14px;
+    color: #1976d2;             /* azul elegante */
+    margin-right: 6px;
+}
+
+.contacto-info span {
+    display: flex;
+    align-items: center;
+}
+
+
+/* ====== TABLA ====== */
+.tabla-productos {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.tabla-productos th {
+    background: #f7f7f7;
+    padding: 12px;
+    font-weight: 600;
+    color: #555;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.tabla-productos td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.btn-accion {
+    background: #f88d12;
+    color: #fff;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-accion:hover {
+    background: #f59312;
+}
+
+/* ====== PAGINACIÓN ====== */
+.paginacion {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-pagina {
+    padding: 8px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    background: #1976d2;
+    color: white;
+    transition: 0.2s;
+}
+.btn-pagina:hover {
+    background: #0d47a1;
+}

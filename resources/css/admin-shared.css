@@ -1,0 +1,252 @@
+/* ============================================================
+   ADMIN SHARED — Estilos globales para TODAS las vistas admin
+============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  font: clamp(13px, 1.4vw, 15px)/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+/* ============================================================
+   TOPBAR
+============================================================ */
+:root {
+  --accent: #fe5611;
+}
+
+
+
+.topbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: #ffffff;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  z-index: 10;
+  gap: 1.25rem;
+  border-bottom: 2.5px solid rgba(254, 86, 17, 0.3);
+  box-shadow: 0 12px 50px 12px rgba(0, 0, 0, 0.05);
+  border-left: 6px solid var(--accent);
+}
+
+/* ===== ÍCONO + TÍTULO ===== */
+.welcome-text {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.welcome-text h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+/* Para el dashboard que usa <span> en vez de <h2> */
+.welcome-text>span {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.user-icon {
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  color: var(--accent);
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(254, 86, 17, 0.25));
+}
+
+/* ===== LADO DERECHO ===== */
+.user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+/* Chip de usuario */
+.user>span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #fff7f4 0%, #fff 100%);
+  border: 1.5px solid rgba(254, 86, 17, 0.2);
+  border-radius: 50px;
+  padding: 9px 22px;
+  font-size: 1rem;
+  color: #334155;
+  white-space: nowrap;
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 8px rgba(254, 86, 17, 0.08);
+}
+
+.user>span strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ===== RELOJ — con cuadro estilizado (más compacto horizontal) ===== */
+.reloj {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(254, 86, 17, 0.2);
+  border-radius: 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  
+  /* 🔽 Aquí está la clave: reducir el padding horizontal */
+  padding: 12px 12px;   /* antes 12px 18px → ahora más estrecho */
+  
+  /* Tipografía */
+  color: #1e293b;
+  font-family: 'Fira Mono', 'Courier New', monospace;
+  font-size: clamp(1rem, 1.8vw, 1.4rem); /* ligeramente más pequeña para que no desborde */
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  min-width: 75px;      /* antes 115px → ahora menos ancho mínimo */
+  flex-shrink: 0;
+  cursor: default;
+}
+
+.reloj::after {
+  content: attr(data-date);
+  display: block;
+  font-size: 0.6rem;    /* un pelín más pequeña para acompañar */
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #fe5611;
+  font-family: 'Inter', system-ui, sans-serif;
+  text-transform: uppercase;
+  margin-top: 10px;      /* ajuste fino opcional */
+  padding-top: 5px;
+  border-top: 1px dashed rgba(254, 86, 17, 0.3);
+  width: 100%;
+  white-space: nowrap;   /* evita que la fecha se parta en dos líneas */
+}
+
+/* Ajustes responsivos (mantienen la idea de menos ancho) */
+@media (max-width: 900px) {
+  .reloj {
+    padding: 6px 10px;
+    min-width: 75px;
+    font-size: 0.9rem;
+  }
+  .reloj::after {
+    font-size: 0.5rem;
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 550px) {
+  .reloj {
+    padding: 4px 8px;
+    min-width: 65px;
+  }
+  .reloj::after {
+    font-size: 0.45rem;
+  }
+}
+/* ===== SIDEBAR TOGGLE (mobile) ===== */
+.sidebar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.55rem;
+  color: #64748b;
+  cursor: pointer;
+  padding: 6px 9px;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+
+.sidebar-toggle:hover {
+  background: #f1f5f9;
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .sidebar-toggle {
+    display: block;
+  }
+
+  .topbar {
+    padding: 0 1rem 0 0.75rem;
+    height: 64px;
+    border-left: none;
+  }
+
+  .reloj {
+    font-size: 1rem;
+  }
+
+  .user>span {
+    display: none;
+  }
+}
+
+/* ===== ESTADO BADGES ===== */
+.estado,
+.estado-badge {
+  display: inline-block;
+  padding: 4px 13px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.estado.activo,
+.estado-badge.activo {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.estado.inactivo,
+.estado-badge.inactivo {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main {
+  flex: 1;
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 2.5vw, 2.25rem);
+  width: 100%;
+  box-sizing: border-box;
+}

@@ -1,0 +1,200 @@
+/* Para pantallas más pequeñas (móviles) */
+@media (max-width: 768px) {
+
+
+    /*Ocultamos el Menu Superior*/
+    .menu-sup {
+        display: none;
+    }
+
+    /*Aumentamos el tamaño del menu inferior y le damos
+    una pocicion relativa para poder pocicionar los elementos
+    internos*/
+    .menu-inf {
+        height: 68px;
+        position: relative;
+    }
+
+    /*aumentamos el ancho del segundo contenedor
+    para que los elementos no esten muy pegados a la pantalla*/
+    .menu-inf-ctn {
+        max-width: 98%;
+    }
+
+    /*Colocamos el menu perfil en posicion absoluta para pocicionar
+    los iconos en el medio top 0 para que este centro en el eje y 
+    y left 40 para centrar en el eje x*/
+    .menu-perfil {
+        position: absolute;
+        left: 45%;
+        top: 0%;
+    }
+
+    /*Menu dp donde estan los links tambien en absolute y los links en
+    columna originalmente ocultos con top y left lo pocicionamos al centro 
+    y al 100% de ancho*/
+    .menu-dp {
+        background-color: rgb(218, 218, 218);
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        width: 100%;
+        left: 0;
+        padding: 20px 0;
+        border-radius: 0 0 15px 15px;
+        border-bottom: 1px solid rgb(139, 139, 139);
+    }
+
+    /*que el menu ya aparezca extendido*/
+    .dropdown-menu {
+        display: block;
+        position: relative;
+    }
+
+    .menu-dp.active {
+        display: flex;
+    }
+
+    .menu-dp>li>a {
+        padding: 2px 15px;
+
+    }
+
+    .dropdown-menu {
+        border-radius: 0px;
+        border: 1px solid #ffffff;
+        box-shadow: none;
+        margin: 5px 10px;
+        border-radius: 5px;
+        padding-left: 15px;
+    }
+
+    /*menu hamburguesa moderno con animaciones*/
+
+    .menu-hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 0;
+        cursor: pointer;
+        position: absolute;
+        z-index: 100;
+        right: 5%;
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #FF712A 0%, #ff8f57 100%);
+        border-radius: 10px;
+        padding: 8px;
+        transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        box-shadow: 0 4px 15px rgba(255, 113, 42, 0.3);
+    }
+
+    .menu-hamburger:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(255, 113, 42, 0.5);
+        background: linear-gradient(135deg, #ff8f57 0%, #FF712A 100%);
+    }
+
+    .menu-hamburger:active {
+        transform: scale(0.95);
+    }
+
+    .menu-hamburger span {
+        background-color: #fff;
+        height: 3px;
+        width: 24px;
+        border-radius: 3px;
+        display: block;
+        transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        position: relative;
+    }
+
+    .menu-hamburger span:nth-child(1) {
+        margin-bottom: 5px;
+    }
+
+    .menu-hamburger span:nth-child(2) {
+        margin-bottom: 5px;
+    }
+
+    /* Animación cuando el menú está activo */
+    .menu-hamburger.active {
+        background: linear-gradient(135deg, #440c06 0%, #661109 100%);
+        transform: rotate(180deg);
+    }
+
+    .menu-hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(7px, 7px);
+    }
+
+    .menu-hamburger.active span:nth-child(2) {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    .menu-hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    .menu-hamburger {
+        display: flex;
+    }
+
+    .dropdown-icon {
+        display: none;
+    }
+
+    /**/
+    .modal {
+        top: 68px;
+        left: 0;
+        width: 100%;
+        height: 450px;
+        background-color: rgb(247, 247, 247);
+        box-shadow: none;
+        border-radius: 0 0 15px 15px;
+        border-bottom: 1px solid rgb(139, 139, 139);
+    }
+
+    /*//////////////////////////////////////////////////*/
+    /*//////////////////////////////////////////////////*/
+    /*/////////////Fin del Menu Responsivo//////////////*/
+    /*//////////////////////////////////////////////////*/
+    /*//////////////////////////////////////////////////*/
+
+    .footer-ctn {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .ft-logo img {
+        width: 150px;
+    }
+
+    .ft-info,
+    .ft-redes,
+    .ft-book {
+        margin-top: 20px;
+    }
+
+    .ft-info a {
+        font-size: 14px;
+        /* Ajustar el tamaño de la fuente de los enlaces */
+    }
+
+    .ft-title,
+    .ft-inf-title {
+        font-size: 16px;
+    }
+
+    .redes-icon {
+        width: 16px;
+        /* Iconos de redes sociales más pequeños */
+    }
+
+    .copy {
+        font-size: 0.8rem;
+    }
+}

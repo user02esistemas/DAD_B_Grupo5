@@ -1,0 +1,508 @@
+ /* ===== CARDS ===== */
+ .cards {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(clamp(150px, 25vw, 280px), 1fr));
+   gap: clamp(1rem, 3vw, 1.75rem);
+ }
+
+ .card {
+   background: var(--card-bg);
+   border-radius: clamp(1rem, 2vw, 1.5rem);
+   padding: clamp(1rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 1.75rem);
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   min-height: clamp(100px, 15vh, 140px);
+   box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+   flex-wrap: wrap;
+   gap: clamp(0.75rem, 2vw, 1rem);
+ }
+
+ .card-meta {
+   display: flex;
+   flex-direction: column;
+   gap: clamp(0.5rem, 1vw, 0.75rem);
+   flex: 1;
+   min-width: 100px;
+ }
+
+ .card-number {
+   font-size: clamp(1.5rem, 4vw, 2.5rem);
+   font-weight: 800;
+   line-height: 1.2;
+ }
+
+ .card-label {
+   font-size: clamp(0.875rem, 2.5vw, 1.25rem);
+   line-height: 1.2;
+ }
+
+ .card-icon {
+   font-size: clamp(2.5rem, 6vw, 4rem);
+   color: #1a1f23;
+   opacity: .9;
+   flex-shrink: 0;
+   margin-left: auto;
+ }
+
+ /* ==== EFECTOS PARA TARJETAS KPI ==== */
+ .cards .card {
+   background: #ffffff;
+   border-radius: clamp(1rem, 2vw, 1.375rem);
+   padding: clamp(1.25rem, 3vw, 1.875rem) clamp(1.25rem, 3vw, 1.875rem);
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   min-height: clamp(100px, 15vh, 140px);
+   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+   transition: all 0.3s ease;
+   cursor: pointer;
+   position: relative;
+   overflow: hidden;
+   flex-wrap: wrap;
+   gap: clamp(0.75rem, 2vw, 1rem);
+ }
+
+ /* 🔹 Efecto de iluminación suave al pasar el mouse */
+ .cards .card::before {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: -75%;
+   width: 50%;
+   height: 100%;
+   background: linear-gradient(120deg,
+       rgba(255, 255, 255, 0) 0%,
+       rgba(255, 255, 255, 0.3) 50%,
+       rgba(255, 255, 255, 0) 100%);
+   transform: skewX(-20deg);
+   transition: left 0.8s ease;
+ }
+
+ .cards .card:hover::before {
+   left: 125%;
+ }
+
+ /* 🔹 Animación flotante y color al pasar el mouse */
+ .cards .card:hover {
+   transform: translateY(-6px);
+   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+   background: linear-gradient(135deg, #fefefe 0%, #f5f9ff 100%);
+ }
+
+ /* 🔹 Efecto sobre los números */
+ .cards .card:hover .card-number {
+   color: #fe5611;
+   /* color institucional */
+   transform: scale(1.05);
+ }
+
+ /* 🔹 Efecto sobre el ícono */
+ .cards .card:hover .card-icon {
+   color: #fe5611;
+   transform: scale(1.1);
+ }
+
+ /* Transiciones suaves */
+ .card-number,
+ .card-icon {
+   transition: all 0.3s ease;
+ }
+
+ /* Sombra interior cuando haces clic */
+ .cards .card:active {
+   transform: translateY(0);
+   box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.15);
+ }
+
+
+ /* === SECCIÓN DEL TOTAL + GRÁFICO === */
+ .dashboard-row {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   /* dos columnas iguales */
+   gap: 28px;
+   align-items: start;
+   /* 🔹 alinea arriba ambos */
+   margin-top: 25px;
+ }
+
+ /* === TARJETA TOTAL VENTAS === */
+
+
+ /* === COLUMNA IZQUIERDA (TOTALES) === */
+ .totales-col {
+   display: flex;
+   flex-direction: column;
+   gap: 22px;
+ }
+
+ /* === TOTAL VENTAS === */
+ .total-ventas {
+   background: #fe8c24;
+   color: #fff;
+   border-radius: clamp(1rem, 2vw, 1.25rem);
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   flex-wrap: wrap;
+   gap: clamp(1rem, 2vw, 1.5rem);
+   padding: clamp(1.75rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem);
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+   min-height: clamp(110px, 15vh, 160px);
+   width: 100%;
+ }
+
+ /* === TOTAL COMPRAS === */
+ .total-compras {
+   background: #28a745;
+   color: #fff;
+   border-radius: clamp(1rem, 2vw, 1.25rem);
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   flex-wrap: wrap;
+   gap: clamp(1rem, 2vw, 1.5rem);
+   padding: clamp(1.625rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem);
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+   min-height: clamp(100px, 15vh, 150px);
+   width: 100%;
+ }
+
+ /* === EFECTO HOVER === */
+ .total-ventas:hover,
+ .total-compras:hover {
+   transform: translateY(-4px);
+   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+   transition: all 0.3s ease;
+ }
+
+ /* === GRÁFICO === */
+ .card.grafico {
+   background: #fff;
+   border: 1px solid #e6e6e6;
+   border-radius: clamp(1rem, 2vw, 1.25rem);
+   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+   padding: clamp(1.25rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 3vw, 1.875rem);
+   text-align: center;
+   display: flex;
+   flex-direction: column;
+   justify-content: flex-start;
+   align-items: center;
+   min-height: clamp(250px, 40vh, 350px);
+   gap: clamp(0.5rem, 1vw, 0.75rem);
+ }
+
+ #graficoCategorias {
+   width: 100% !important;
+   max-width: clamp(200px, 90vw, 400px) !important;
+   height: clamp(200px, 30vh, 300px) !important;
+ }
+
+ /* === RESPONSIVE === */
+ @media (max-width: 900px) {
+   .dashboard-row {
+     grid-template-columns: 1fr;
+   }
+
+   .total-compras {
+     width: 100%;
+   }
+
+   .card.grafico {
+     margin-top: 10px;
+   }
+ }
+
+
+ /* === TARJETA DEL GRÁFICO === */
+ .card.grafico {
+   background: #fff;
+   border: 1px solid #e6e6e6;
+   border-radius: clamp(1rem, 2vw, 1.25rem);
+   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+   padding: clamp(1.25rem, 3vw, 2.5rem);
+   display: flex;
+   flex-direction: column;
+   justify-content: flex-start;
+   align-items: center;
+   text-align: center;
+   min-height: clamp(250px, 40vh, 350px);
+   transition: transform 0.2s ease, box-shadow 0.2s ease;
+   gap: clamp(0.5rem, 1vw, 0.75rem);
+ }
+
+ /* Efecto hover bonito */
+ .card.grafico:hover {
+   transform: translateY(clamp(-2px, -1vw, -4px));
+   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+ }
+
+ /* Título más elegante */
+ .card.grafico h3 {
+   font-size: clamp(1rem, 2.5vw, 1.375rem);
+   font-weight: 600;
+   color: #333;
+   margin-bottom: clamp(0.5rem, 1vw, 0.75rem);
+ }
+
+ /* === GRÁFICO EN SÍ === */
+ #graficoCategorias {
+   width: 100% !important;
+   max-width: clamp(200px, 90vw, 400px) !important;
+   height: clamp(200px, 30vh, 300px) !important;
+   margin-top: 0;
+ }
+
+
+ /* 🔹 Alineación de la tarjeta del gráfico */
+ .dashboard-row .grafico {
+   margin-top: 0;
+   /* Eliminado el margen negativo para evitar superposición */
+ }
+
+ /* === RESPONSIVE MEDIA QUERIES === */
+
+ /* Móviles ultra pequeños (< 360px) */
+ @media (max-width: 359px) {
+   .main {
+     padding: clamp(0.5rem, 2vw, 0.75rem);
+   }
+   
+   .cards {
+     grid-template-columns: 1fr !important;
+   }
+   
+   .card-number {
+     font-size: clamp(1.25rem, 3.5vw, 1.75rem) !important;
+   }
+   
+   .card-label {
+     font-size: clamp(0.75rem, 2vw, 0.875rem) !important;
+   }
+   
+   .card-icon {
+     font-size: clamp(2rem, 5vw, 2.75rem) !important;
+   }
+ }
+
+ /* Móviles pequeños (360px - 480px) */
+ @media (min-width: 360px) and (max-width: 480px) {
+   .main {
+     padding: clamp(0.75rem, 2vw, 1rem);
+   }
+   
+   .cards {
+     grid-template-columns: 1fr !important;
+   }
+   
+   .card-number {
+     font-size: clamp(1.5rem, 3.5vw, 2rem) !important;
+   }
+   
+   .card-label {
+     font-size: clamp(0.875rem, 2vw, 1rem) !important;
+   }
+   
+   .card-icon {
+     font-size: clamp(2.25rem, 5.5vw, 3rem) !important;
+   }
+ }
+
+ /* Móviles medianos (481px - 600px) */
+ @media (min-width: 481px) and (max-width: 600px) {
+   .main {
+     padding: clamp(1rem, 2.5vw, 1.25rem);
+   }
+   
+   .cards {
+     grid-template-columns: repeat(2, 1fr) !important;
+   }
+   
+   .card-number {
+     font-size: clamp(1.75rem, 4vw, 2.25rem) !important;
+   }
+   
+   .card-label {
+     font-size: clamp(0.875rem, 2.2vw, 1rem) !important;
+   }
+   
+   .card-icon {
+     font-size: clamp(2.5rem, 5.5vw, 3.25rem) !important;
+   }
+ }
+
+ /* Móviles grandes (601px - 768px) */
+ @media (min-width: 601px) and (max-width: 768px) {
+   .main {
+     padding: clamp(1.25rem, 2.5vw, 1.5rem);
+   }
+   
+   .cards {
+     grid-template-columns: repeat(2, 1fr) !important;
+   }
+ }
+
+ /* Tablets (769px - 1024px) */
+ @media (min-width: 769px) and (max-width: 1024px) {
+   .main {
+     padding: clamp(1.5rem, 3vw, 2rem);
+   }
+   
+   .cards {
+     grid-template-columns: repeat(3, 1fr) !important;
+   }
+   
+   .dashboard-row {
+     grid-template-columns: 1fr !important;
+   }
+ }
+
+ /* Desktops pequeños (1025px - 1366px) */
+ @media (min-width: 1025px) and (max-width: 1366px) {
+   .cards {
+     grid-template-columns: repeat(3, 1fr) !important;
+   }
+ }
+
+ /* Desktops grandes (> 1367px) */
+ @media (min-width: 1367px) {
+   .cards {
+     grid-template-columns: repeat(4, 1fr) !important;
+   }
+ }
+
+ /* General responsive para old breakpoints */
+ @media (max-width: 900px) {
+   .dashboard-row {
+     grid-template-columns: 1fr;
+   }
+
+   .card.grafico {
+     margin-top: clamp(0.5rem, 1vw, 0.75rem);
+   }
+ }
+
+
+ /* ===========================
+   📌 TABLET (481px – 900px) - DEPRECATED
+   Now handled by unified media queries above
+=========================== */
+
+ /* ===========================
+   📌 CELULAR NORMAL (360px – 480px) - DEPRECATED
+   Now handled by unified media queries above
+=========================== */
+
+ /* ===========================
+   📌 CELULAR PEQUEÑO (<360px) - DEPRECATED
+   Now handled by unified media queries above
+=========================== */
+
+ /* =====================================================
+   📌 FIX PRINCIPAL — EVITAR QUE EL DASHBOARD SE VEA A LA MITAD
+   Reseteamos el ancho del contenedor .main en móvil
+===================================================== */
+
+ @media (max-width: 900px) {
+
+   .main {
+     width: 100% !important;
+     max-width: 100% !important;
+     margin: 0 !important;
+     padding: 12px !important;
+     box-sizing: border-box !important;
+   }
+
+   .content {
+     width: 100% !important;
+     margin-left: 0 !important;
+   }
+
+ }
+
+ /* =====================================================
+    📌 PANTALLAS GRANDES — OPTIMIZACIÓN
+    Mejora el uso del espacio en pantallas grandes
+ ===================================================== */
+
+ /* === PANTALLAS GRANDES (1201px - 1600px) === */
+ @media (min-width: 1201px) and (max-width: 1600px) {
+   .cards {
+     grid-template-columns: repeat(3, 1fr) !important;
+     gap: clamp(1.5rem, 2.5vw, 2rem) !important;
+   }
+
+   .main {
+     padding: clamp(1.5rem, 3vw, 2.5rem) !important;
+   }
+
+   .dashboard-row {
+     gap: clamp(1.5rem, 2.5vw, 2rem);
+   }
+ }
+
+ /* === PANTALLAS EXTRA GRANDES (> 1600px) === */
+ @media (min-width: 1601px) {
+   .cards {
+     grid-template-columns: repeat(3, 1fr) !important;
+     gap: clamp(1.5rem, 2.5vw, 2.5rem) !important;
+   }
+
+   .main {
+     padding: clamp(2rem, 3.5vw, 3.5rem) clamp(2rem, 4vw, 4rem) !important;
+   }
+
+   .dashboard-row {
+     gap: clamp(1.5rem, 2.5vw, 2.5rem);
+   }
+
+   .card {
+     min-height: clamp(120px, 12vw, 170px);
+     padding: clamp(1.5rem, 2.5vw, 2.5rem) clamp(1.5rem, 2.5vw, 2.5rem);
+     border-radius: 1.5rem;
+   }
+
+   .card-number {
+     font-size: clamp(2rem, 3.5vw, 3.5rem);
+     font-weight: 800;
+   }
+
+   .card-label {
+     font-size: clamp(0.9rem, 1.5vw, 1.3rem);
+     font-weight: 500;
+   }
+
+   .card-icon {
+     font-size: clamp(3rem, 5vw, 5rem);
+   }
+
+   .total-ventas,
+   .total-compras {
+     padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem);
+     min-height: clamp(110px, 12vw, 160px);
+     border-radius: 1.5rem;
+   }
+
+   .total-ventas .card-number,
+   .total-compras .card-number {
+     font-size: clamp(1.8rem, 3vw, 3rem);
+   }
+
+   .card.grafico {
+     padding: clamp(1.5rem, 2.5vw, 2.5rem);
+     min-height: clamp(250px, 28vw, 350px);
+     border-radius: 1.5rem;
+   }
+
+   .card.grafico h3 {
+     font-size: clamp(1rem, 1.8vw, 1.5rem);
+     margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+     font-weight: 600;
+   }
+
+   #graficoCategorias {
+     max-width: clamp(300px, 35vw, 500px);
+     height: clamp(220px, 22vw, 300px) !important;
+   }
+ }

@@ -1,0 +1,202 @@
+/* ======== ESTILO GENERAL DEL CALENDARIO ======== */
+#calendar {
+  background: #fff;
+  border-radius: 18px;
+  padding: 25px 30px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+#calendar:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+/* ======== ENCABEZADO (mes / botones) ======== */
+.fc-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.fc-toolbar-title {
+  font-size: 1.8rem !important;
+  font-weight: 700 !important;
+  color: #333 !important;
+  text-transform: capitalize;
+}
+
+/* Botones prev / next / hoy */
+.fc-button {
+  background-color: #fe8c24 !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.fc-button:hover {
+  background-color: #fe5611 !important;
+  transform: scale(1.05);
+}
+
+.fc-button:disabled {
+  background-color: #ccc !important;
+  cursor: not-allowed;
+}
+
+/* ======== CELDAS Y DÍAS ======== */
+.fc-daygrid-day {
+  border: 1px solid #eee !important;
+  transition: background-color 0.3s ease;
+}
+
+.fc-daygrid-day:hover {
+  background-color: #f9fafc !important;
+}
+
+/* Números de los días */
+.fc-daygrid-day-number {
+  font-weight: 600;
+  color: #333;
+  font-size: 15px;
+  padding: 6px;
+}
+
+/* ======== DÍA ACTUAL (marcado moderno) ======== */
+.fc-daygrid-day.fc-day-today {
+  background: linear-gradient(145deg, #e0f7ff 0%, #c9f0ff 100%) !important;
+  border: 2px solid #14bfd0 !important;
+  box-shadow: 0 0 8px rgba(20, 191, 208, 0.4);
+  border-radius: 8px;
+  position: relative;
+}
+
+.fc-daygrid-day.fc-day-today::after {
+  content: "HOY";
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  background: #14bfd0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* ======== EVENTOS ======== */
+.fc-event {
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  padding: 6px 10px !important;
+  margin: 3px 2px !important;
+  color: #fff !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+  box-shadow: 3px 3px 8px rgba(0,0,0,0.2) !important;
+  text-align: center !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.fc-event:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.3) !important;
+  z-index: 100 !important;
+}
+
+/* Asegurar que el título del evento sea visible */
+.fc-event-title {
+  font-weight: 600 !important;
+  color: #fff !important;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Contenedor de eventos dentro de cada día */
+.fc-daygrid-event-harness {
+  margin: 2px 0 !important;
+}
+
+/* Asegurar que los días tengan espacio para mostrar eventos */
+.fc-daygrid-day-frame {
+  min-height: 100px !important;
+  padding: 4px !important;
+}
+
+.fc-daygrid-day-events {
+  margin-top: 4px !important;
+}
+
+/* Colores por tipo de evento */
+.fc-event[data-tipo="Producto por llegar"] {
+  background: linear-gradient(135deg, #28a745, #5ddf7d);
+}
+
+.fc-event[data-tipo="Recibo pendiente"] {
+  background: linear-gradient(135deg, #ff9800, #ffc966);
+}
+
+.fc-event[data-tipo="Mantenimiento"] {
+  background: linear-gradient(135deg, #007bff, #74b4ff);
+}
+
+.fc-event[data-tipo="Otro"] {
+  background: linear-gradient(135deg, #9c27b0, #e67fe6);
+}
+
+/* Tooltip al pasar el mouse (si usas title) */
+.fc-event-title:hover::after {
+  content: attr(title);
+  position: absolute;
+  background: #333;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  top: -32px;
+  left: 0;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  opacity: 0.9;
+}
+
+@keyframes fadeInCross {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 768px) {
+  #calendar {
+    padding: 15px;
+  }
+
+  .fc-toolbar-title {
+    font-size: 1.3rem !important;
+  }
+
+  .fc-button {
+    padding: 4px 8px !important;
+    font-size: 0.8rem !important;
+  }
+
+  .fc-daygrid-day-number {
+    font-size: 13px;
+  }
+}
